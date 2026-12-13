@@ -8,30 +8,10 @@
 .env.*
 !.env.example
 
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-*.so
-.Python
-.venv/
-venv/
-env/
-ENV/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-.coverage.*
-htmlcov/
-*.pyc
-
 # Build/distribution
 build/
 dist/
-*.egg-info/
-.eggs/
+coverage/
 
 # Logs and local runtime files
 *.log
@@ -43,19 +23,14 @@ dist/
 .vscode/
 .idea/
 
-# Node/frontend (if frontend directory exists)
+# Node.js
 node_modules/
-frontend/node_modules/
-frontend/dist/
+npm-debug.log*
 
 # Generated mapping outputs and caches
 src/mapping/results/*/
 data/output/
 data/input/uploads/
-
-# Ignore system prompt
-src/mapping/chat/system_prompt.py
-
 
 # Optional local data caches (uncomment if you don't want cached docs in git)
 # data/cache/doc_tree/

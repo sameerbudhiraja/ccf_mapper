@@ -1,0 +1,22 @@
+{
+  "name": "ccf-mapper",
+  "version": "3.0.0",
+  "description": "Common Control Framework Mapper pipeline",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/pipeline.js",
+    "dev": "node --watch src/pipeline.js",
+    "test": "node --test",
+    "benchmark": "node scripts/benchmark.js",
+    "extract:llama": "node src/external_controls/control_extraction/llama_chat.js",
+    "extract:pageindex": "node src/external_controls/control_extraction/pi_chat.js",
+    "pageindex:index": "node src/external_controls/pi_indexing/pi_indexing.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  }
+}
