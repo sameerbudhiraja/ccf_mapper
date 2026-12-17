@@ -14,7 +14,7 @@ function mappingPaths() {
   return {
     internalPath: path.join(PROJECT_ROOT, 'data/input/internal_controls/adobe_internal_controls.json'),
     externalPath: path.join(PROJECT_ROOT, 'data/cache/extracted_controls/CIS_controls_pi.json'),
-    mappingResultsDir: path.join(PROJECT_ROOT, 'src/mapping/results'),
+    mappingResultsDir: settings.MAPPING_OUTPUT_DIR,
   };
 }
 
@@ -107,7 +107,8 @@ export async function runPipeline(args) {
   const safeguards = await loadAndFlattenSafeguards(externalPath);
   console.log(`  ${safeguards.length} safeguards loaded`);
   const llm = getLLM();
-  console.log(`\nStarting mapping with model: ${modelName} (via Ollama)`);
+  const provider = process.env.LLM_PROVIDER;
+  console.log(`\nStarting mapping with model: ${modelName} (via ${provider})`);
   console.log(`Results directory: ${mappingResultsDir}\n`);
   await runMapping(internalControls, safeguards, mappingResultsDir, llm);
 

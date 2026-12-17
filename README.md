@@ -16,16 +16,16 @@ npm ci
 cp .env.example .env
 ```
 
-Set `LLM_MODEL` in `.env`. For a local Ollama installation, set `OLLAMA_BASE_URL=http://localhost:11434/v1`. For hosted Ollama, set the compatible API URL and `OLLAMA_API_KEY` as required by the provider.
+Set `LLM_MODEL` in `.env`. OpenRouter and Ollama are both supported. For OpenRouter, set `LLM_PROVIDER=openrouter`, `OPENROUTER_BASE_URL=https://openrouter.ai/api/v1`, and `OPENROUTER_API_KEY`. For local Ollama, set `LLM_PROVIDER=ollama`, `OLLAMA_BASE_URL=http://localhost:11434/v1`, and optionally `OLLAMA_API_KEY`.
 
 Example:
 
 ```env
-LLM_PROVIDER=ollama
-LLM_MODEL=llama3.1:8b
+LLM_PROVIDER=openrouter
+LLM_MODEL=nvidia/nemotron-3.5-decision-8b:free
 LLM_TEMPERATURE=0.0
-OLLAMA_BASE_URL=http://localhost:11434/v1
-OLLAMA_API_KEY=
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+OPENROUTER_API_KEY=
 PAGEINDEX_API_KEY=
 ```
 
@@ -94,11 +94,11 @@ These PageIndex commands require `PAGEINDEX_API_KEY`. They make external API cal
 
 ## Review and output files
 
-- `src/mapping/results/`: per-control mapping results
+- `output/mapping_results/`: per-control mapping results
 - `output/judge_results/`: judge verdicts
 - `output/review_queue/`: resumable human-review queues and decisions
 - `output/final_output/`: approved mappings, rejected results, audit trail, and statistics
-- `benchmark_results.csv`: benchmark detail produced by the benchmark command
+- `output/benchmark_results.csv`: benchmark detail produced by the benchmark command
 
 The review queue and final output are JSON files. Their existing fields and verdict meanings are retained: `APPROVED`, `APPROVED_WITH_WARNINGS`, and `QUARANTINED`; `WARN` mappings remain included for reviewer confirmation.
 
@@ -117,3 +117,22 @@ npm test
 ```
 
 The benchmark uses `output/expected_output/CIS_expected_mapping.csv` and compares raw results and judge-adjusted results.
+
+## Project structure
+
+The project is organized around the mapping lifecycle:
+
+- `src/pipeline.js`: application entry point and command-line orchestration.
+- `src/config/`: environment and project path settings.
+- `src/mapping/`: load controls, build prompts, call the model, and write mapping results.
+- `src/judge/`: evaluate mapping results and persist judge verdicts.
+- `src/review/`: build review queues and approved final outputs.
+- `src/external_controls/`: ingest documents and extract external framework controls.
+- `src/prompts/` and `src/utils/`: reusable prompt templates and integrations.
+- `data/input/`: source controls and documents.
+- `data/cache/`: generated document trees and extracted control catalogs.
+- `output/`: generated mappings, judge results, review queues, benchmarks, and final results.
+- `test/`: automated Node.js tests.
+- `scripts/`: maintenance and benchmark commands.
+
+Generated files belong under `output/` or `data/cache/`; source code belongs under `src/`, and source/reference documents belong under `data/input/` or `documents/`.

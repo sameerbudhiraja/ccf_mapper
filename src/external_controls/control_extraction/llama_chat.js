@@ -223,11 +223,17 @@ export async function extractWithOllama(frameworkName = ACTIVE_FRAMEWORK) {
     let result = null;
     for (let attempt = 0; attempt < 3; attempt += 1) {
       try {
+        const provider = (process.env.LLM_PROVIDER ?? 'ollama').toLowerCase();
+        const isOpenRouter = provider === 'openrouter';
         result = await ollamaChat({
           model: process.env.LLM_MODEL ?? 'qwen3.5',
           messages: [{ role: 'user', content: formatPrompt(config.prompt, section) }],
-          host: 'https://ollama.com',
-          apiKey: process.env.OLLAMA_API_KEY ?? '',
+          host: isOpenRouter
+            ? (process.env.OPENROUTER_BASE_URL ?? 'https://openrouter.ai/api/v1')
+            : 'https://ollama.com',
+          apiKey: isOpenRouter
+            ? (process.env.OPENROUTER_API_KEY ?? process.env.OLLAMA_API_KEY ?? '')
+            : (process.env.OLLAMA_API_KEY ?? ''),
         });
         const parsed = JSON.parse(stripCodeFences(result));
         if (Array.isArray(parsed)) allResults.push(...parsed);

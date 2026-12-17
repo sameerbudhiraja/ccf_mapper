@@ -28,7 +28,6 @@ node_modules/
 npm-debug.log*
 
 # Generated mapping outputs and caches
-src/mapping/results/*/
 data/output/
 data/input/uploads/
 

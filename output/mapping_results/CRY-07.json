@@ -1,0 +1,68 @@
+{
+  "internal_control_id": "CRY-07",
+  "internal_control_name": "Approved Cryptographic Technology",
+  "processed_at": "2026-12-17T16:41:04.235+00:00",
+  "total_mapped": 10,
+  "mappings": [
+    {
+      "safeguard_id": "3.6",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Deploys full-disk encryption with industry-standard ciphers (AES-256 via BitLocker, FileVault, dm-crypt) on end-user devices, satisfying the approved cryptographic technology requirement for data at rest on endpoints."
+    },
+    {
+      "safeguard_id": "3.9",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Mandates encryption on removable media, implementing approved cryptographic technology for data at rest on portable storage."
+    },
+    {
+      "safeguard_id": "3.10",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Requires encryption for data in transit using TLS and SSH, which employ approved ciphers (e.g., AES-256, ChaCha20) exceeding 112-bit strength for network communications."
+    },
+    {
+      "safeguard_id": "3.11",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Enforces encryption at rest for servers, applications, and databases via storage-layer or application-layer encryption, applying approved cryptographic technology to data at rest in the data center."
+    },
+    {
+      "safeguard_id": "4.6",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Mandates secure management protocols (SSH, HTTPS) for administrative interfaces, enforcing approved cryptographic technology for infrastructure management traffic."
+    },
+    {
+      "safeguard_id": "11.3",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Requires protection of recovery data with equivalent controls including encryption, extending approved cryptographic technology to backup data."
+    },
+    {
+      "safeguard_id": "12.3",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Requires secure protocols (SSH, HTTPS) for network infrastructure management, enforcing approved cryptographic technology for network device administration."
+    },
+    {
+      "safeguard_id": "12.6",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Adopts secure network communication protocols (WPA2-Enterprise, 802.1X) that use approved ciphers (AES-CCMP 128-bit) for wireless and wired network access."
+    },
+    {
+      "safeguard_id": "12.7",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Requires VPN with enterprise authentication for remote access, implementing approved cryptographic technology (IPsec/TLS) for remote connectivity."
+    },
+    {
+      "safeguard_id": "13.9",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Deploys 802.1X port-level access control using certificate-based authentication, applying approved cryptographic technology to wired network access."
+    }
+  ]
+}

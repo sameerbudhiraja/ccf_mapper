@@ -16,6 +16,7 @@ function isMappingList(value) {
     : null;
 }
 
+// check for balanced bracket for valid JSON
 function balancedJsonValues(text) {
   const found = [];
   for (let start = 0; start < text.length; start += 1) {
@@ -50,6 +51,7 @@ function balancedJsonValues(text) {
   return found;
 }
 
+// combine isMappingList and balancedJsonValues 
 export function extractJsonPayload(text) {
   const candidates = [text, ...text.matchAll(/```(?:json)?\s*([\s\S]*?)\s*```/gi).map((match) => match[1])];
   for (const candidate of candidates) {
@@ -70,6 +72,7 @@ export function extractJsonPayload(text) {
   throw new Error(`Unable to extract JSON mappings from model output: ${excerpt}`);
 }
 
+// validate the response
 export function parseRawMappings(response) {
   if (typeof response === 'string') return extractJsonPayload(response);
   if (typeof response?.content === 'string') return extractJsonPayload(response.content);
@@ -81,6 +84,7 @@ export function parseRawMappings(response) {
   throw new Error(`Unsupported LLM response type for parsing: ${typeName}`);
 }
 
+// Only Full, Partial is allowed
 export function filterMappings(rawMappings, framework) {
   return rawMappings.flatMap((mapping) => {
     const safeguardId = mapping.safeguard_id;

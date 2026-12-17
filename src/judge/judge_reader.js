@@ -13,17 +13,3 @@ export async function loadAllJudgeResults(judgeOutputDir) {
   return Promise.all(files.map(async (name) =>
     JSON.parse(await readFile(path.join(judgeOutputDir, name), 'utf8'))));
 }
-
-export function splitByVerdict(judgeResults) {
-  const buckets = {
-    APPROVED: [],
-    APPROVED_WITH_WARNINGS: [],
-    QUARANTINED: [],
-  };
-  for (const result of judgeResults) {
-    if (Object.hasOwn(buckets, result.overall_verdict)) {
-      buckets[result.overall_verdict].push(result);
-    }
-  }
-  return buckets;
-}
